@@ -48,8 +48,8 @@
     "announcedAt": "2026-07-07T01:01:14.142Z"
   },
   "mod-launcher-gh": {
-    "version": "v0.28.2",
-    "announcedAt": "2026-11-30T20:13:55.047Z"
+    "version": "v0.28.3",
+    "announcedAt": "2026-12-03T18:20:05.091Z"
   },
   "sanduhr-store": {
     "version": "4.9.0.0",
@@ -72,8 +72,9 @@
     "announcedAt": "2026-12-03T12:26:30.146Z"
   },
   "mod-launcher-store": {
-    "version": "0.28.2.0",
-    "announcedAt": "2026-11-30T04:17:25.066Z"
+    "version": "0.28.3.0",
+    "announcedAt": null,
+    "sameAs": "mod-launcher-gh"
   },
   "vibe-iterate": {
     "version": "v1.4.0",
@@ -128,7 +129,7 @@
     "announcedAt": "2026-11-21T03:15:01.847Z"
   },
   "sanduhr-mac": {
-    "version": "v2.48.0-mac",
-    "announcedAt": "2026-11-24T06:22:33.327Z"
+    "version": "v2.49.0-mac",
+    "announcedAt": "2026-12-03T18:20:07.911Z"
   }
 }
