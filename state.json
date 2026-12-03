@@ -1,7 +1,7 @@
 {
   "vibe-cartographer": {
-    "version": "v1.13.2",
-    "announcedAt": "2026-10-19T02:31:44.166Z"
+    "version": "v1.13.3",
+    "announcedAt": "2026-12-03T01:27:44.475Z"
   },
   "vibe-doc": {
     "version": "v0.8.2",
@@ -84,8 +84,8 @@
     "announcedAt": "2026-10-17T02:27:00.790Z"
   },
   "vibe-sec": {
-    "version": "vibe-sec-v0.10.1",
-    "announcedAt": "2026-10-02T18:27:33.977Z"
+    "version": "vibe-sec-v0.10.2",
+    "announcedAt": "2026-12-03T01:27:46.871Z"
   },
   "vibe-wrap": {
     "version": "v0.4.1",
