@@ -72,9 +72,8 @@
     "announcedAt": "2026-12-05T09:12:51.707Z"
   },
   "mod-launcher-store": {
-    "version": "0.28.3.0",
-    "announcedAt": null,
-    "sameAs": "mod-launcher-gh"
+    "version": "0.29.0.0",
+    "announcedAt": "2026-12-06T05:13:02.534Z"
   },
   "vibe-iterate": {
     "version": "v1.4.0",
