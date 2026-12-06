@@ -47,6 +47,10 @@ The log never holds up the feed. If the file cannot be read as a version log,
 the run still posts, leaves the file exactly as it was, and ends red so the
 problem is seen.
 
+## The weekly featured game
+
+`featured.yml` posts one moddable game to the 626Labs Discord's #mod-launcher every Saturday at 17:07 UTC, pins it, and unpins the previous one. The game comes from the `featured` rank in the [626-game-manifest](https://github.com/estevanhernandez-stack-ed/626-game-manifest) `supported-games.json`, picked by the number of weeks since 2026-12-05, so nothing is stored and a missed run skips a week rather than stalling. Counts are read live at post time. Run it by hand from the Actions tab: `dry_run` (on by default) prints the post without sending it. Locally: `node src/featured.js --dry-run`.
+
 ## Run it for your own projects
 
 1. Fork this repo.
