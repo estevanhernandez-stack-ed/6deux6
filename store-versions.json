@@ -73,6 +73,7 @@
     {"id":"mod-launcher-store","productId":"9N53V6RRJK95","version":"0.28.3.0","firstSeenAt":"2026-12-03T18:19:59.712Z","previousPollAt":"2026-12-03T17:16:38Z","twinRepo":"estevanhernandez-stack-ed/626-mod-launcher"},
     {"id":"rororo-store","productId":"9NMJCS390KWB","version":"1.42.1.0","firstSeenAt":"2026-12-05T09:12:50.912Z","previousPollAt":"2026-12-05T08:15:15Z"},
     {"id":"mod-launcher-store","productId":"9N53V6RRJK95","version":"0.29.0.0","firstSeenAt":"2026-12-06T05:13:01.731Z","previousPollAt":"2026-12-06T04:14:49Z","twinRepo":"estevanhernandez-stack-ed/626-mod-launcher"},
-    {"id":"rororo-store","productId":"9NMJCS390KWB","version":"1.42.2.0","firstSeenAt":"2026-12-07T00:35:36.435Z","previousPollAt":"2026-12-06T23:11:13Z"}
+    {"id":"rororo-store","productId":"9NMJCS390KWB","version":"1.42.2.0","firstSeenAt":"2026-12-07T00:35:36.435Z","previousPollAt":"2026-12-06T23:11:13Z"},
+    {"id":"mod-launcher-store","productId":"9N53V6RRJK95","version":"0.30.0.0","firstSeenAt":"2026-12-07T04:17:15.644Z","previousPollAt":"2026-12-07T03:18:37Z","twinRepo":"estevanhernandez-stack-ed/626-mod-launcher"}
   ]
 }
