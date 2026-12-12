@@ -32,10 +32,20 @@ export async function run({ dryRun = false, env = process.env, fetchImpl = fetch
   // Fetch every target; a failure is a null (skip), never a crash.
   const fetchedById = {};
   for (const target of config.targets) {
-    fetchedById[target.id] =
-      target.source === "github"
-        ? await fetchLatestGithub(target, { token: env.GITHUB_TOKEN, fetchImpl })
-        : await fetchLatestStore(target, { fetchImpl });
+    if (target.source !== "github") {
+      fetchedById[target.id] = await fetchLatestStore(target, { fetchImpl });
+      continue;
+    }
+    // A private repo is read with its own read-only token. The workflow's
+    // GITHUB_TOKEN cannot read another private repo, and it also writes this
+    // repo's state, so it is never sent to one.
+    const token = target.private ? env.RELEASES_READ_TOKEN : env.GITHUB_TOKEN;
+    if (target.private && !token) {
+      console.error(`[github] ${target.id}: private target and no RELEASES_READ_TOKEN; skipped`);
+      fetchedById[target.id] = null;
+      continue;
+    }
+    fetchedById[target.id] = await fetchLatestGithub(target, { token, fetchImpl });
   }
 
   // Log every Store version the first time it is seen, before anything below

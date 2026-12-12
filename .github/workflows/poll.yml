@@ -57,6 +57,8 @@ jobs:
           ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Read-only, fine-grained, scoped to the private targets' repos only.
+          RELEASES_READ_TOKEN: ${{ secrets.RELEASES_READ_TOKEN }}
         run: node src/index.js
       - name: Commit state
         # Runs even when a post failed. state.json only ever advances for a post
