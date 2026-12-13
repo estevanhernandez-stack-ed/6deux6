@@ -47,7 +47,8 @@ export function buildEmbed(target, release, blurb, { firstPost = false } = {}) {
     : blurb ?? excerpt(release.notes, 300) ?? target.blurb ?? "A new version just shipped.";
   const embed = {
     title: `🚀 ${target.id} ${displayVersion(release.version)}`,
-    url: release.url,
+    // A private repo's release page is a 404 to readers; linkUrl points at the product instead.
+    url: target.linkUrl ?? release.url,
     description,
     color: FAMILY_COLORS[target.family] ?? FAMILY_COLORS.store,
     footer: { text: `6deux6 · the 626 Labs release feed · ${target.family}` },

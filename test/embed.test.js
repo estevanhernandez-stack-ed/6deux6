@@ -78,3 +78,12 @@ test("a first post with no blurb falls back to the product line, not a notes exc
   const e = buildEmbed(t, { version: "v0.1.3", url: "u", notes: "Adds a canary manifest and a LICENSE file to the package." }, null, { firstPost: true });
   assert.equal(e.description, t.blurb);
 });
+
+test("buildEmbed links to target.linkUrl when set (a private repo's release page is a 404 to readers)", () => {
+  const embed = buildEmbed(
+    { id: "wsyatm", family: "store", linkUrl: "https://wsyatm.626labs.dev" },
+    { version: "web-2026.12.12", url: "https://github.com/o/private/releases/tag/web-2026.12.12", notes: null },
+    "b",
+  );
+  assert.equal(embed.url, "https://wsyatm.626labs.dev");
+});

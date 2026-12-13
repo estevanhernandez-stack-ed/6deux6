@@ -246,3 +246,47 @@ test("store log: a version state saw before the log did takes the time state rec
   assert.deepEqual((await readLog(dir))[1], { id: "store-one", productId: "9X", version: "2.0.0.0", firstSeenAt: "2026-11-10T15:00:00.000Z" });
   assert.equal(runsCount(), 0); // the poll before an old sighting is not this run's previous poll
 });
+
+test("a private target is fetched with RELEASES_READ_TOKEN, never GITHUB_TOKEN", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "6deux6-"));
+  const config = {
+    channelId: "42",
+    voice: { model: "m", maxChars: 300 },
+    targets: [
+      { id: "pub", source: "github", repo: "o/pub", family: "plugin" },
+      { id: "priv", source: "github", repo: "o/priv", family: "store", private: true },
+    ],
+  };
+  await writeFile(join(dir, "config.json"), JSON.stringify(config));
+  await writeFile(join(dir, "state.json"), JSON.stringify({}));
+  await writeFile(join(dir, "voice.md"), "voice prompt");
+  const auth = {};
+  const fetchImpl = async (url, req) => {
+    if (url.includes("api.github.com/repos/")) {
+      auth[url.includes("o/priv") ? "priv" : "pub"] = req.headers.Authorization;
+      return new Response(JSON.stringify({ tag_name: "web-2026.12.12", html_url: "https://gh/r", body: null }), { status: 200 });
+    }
+    throw new Error(`unexpected fetch ${url}`);
+  };
+  const out = await run({ dryRun: true, env: { GITHUB_TOKEN: "workflow", RELEASES_READ_TOKEN: "reader" }, fetchImpl, rootDir: dir });
+  assert.equal(auth.priv, "Bearer reader");
+  assert.equal(auth.pub, "Bearer workflow");
+  assert.ok(out.seeded.includes("priv"));
+});
+
+test("a private target with no RELEASES_READ_TOKEN is skipped, not fetched", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "6deux6-"));
+  const config = {
+    channelId: "42",
+    voice: { model: "m", maxChars: 300 },
+    targets: [{ id: "priv", source: "github", repo: "o/priv", family: "store", private: true }],
+  };
+  await writeFile(join(dir, "config.json"), JSON.stringify(config));
+  await writeFile(join(dir, "state.json"), JSON.stringify({}));
+  await writeFile(join(dir, "voice.md"), "voice prompt");
+  let fetched = false;
+  const fetchImpl = async () => { fetched = true; return new Response("{}", { status: 200 }); };
+  const out = await run({ dryRun: true, env: { GITHUB_TOKEN: "workflow" }, fetchImpl, rootDir: dir });
+  assert.equal(fetched, false);
+  assert.deepEqual(out.seeded, []);
+});
