@@ -130,5 +130,9 @@
   "sanduhr-mac": {
     "version": "v2.50.0-mac",
     "announcedAt": "2026-12-12T03:18:04.162Z"
+  },
+  "wsyatm": {
+    "version": "web-2026.12.11",
+    "announcedAt": "2026-12-13T04:33:56.036Z"
   }
 }
