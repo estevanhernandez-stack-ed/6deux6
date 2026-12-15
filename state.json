@@ -1,7 +1,7 @@
 {
   "vibe-cartographer": {
-    "version": "v1.13.3",
-    "announcedAt": "2026-12-03T01:27:44.475Z"
+    "version": "v1.13.4",
+    "announcedAt": "2026-12-15T20:15:31.239Z"
   },
   "vibe-doc": {
     "version": "v0.8.2",
@@ -12,8 +12,8 @@
     "announcedAt": "2026-08-03T15:08:16.635Z"
   },
   "thesis-engine": {
-    "version": "v0.2.3",
-    "announcedAt": "2026-07-04T12:32:56.003Z"
+    "version": "v0.2.4",
+    "announcedAt": "2026-12-15T20:15:33.258Z"
   },
   "vibe-thesis": {
     "version": "v0.2.1",
@@ -105,8 +105,8 @@
     "announcedAt": "2026-10-17T02:27:13.067Z"
   },
   "vibe-glow": {
-    "version": "v0.2.0",
-    "announcedAt": "2026-10-16T23:16:01.186Z"
+    "version": "v0.2.1",
+    "announcedAt": "2026-12-15T20:15:36.403Z"
   },
   "vibe-runbook": {
     "version": "v0.2.2",
