@@ -4,8 +4,8 @@
     "announcedAt": "2026-12-15T20:15:31.239Z"
   },
   "vibe-doc": {
-    "version": "v0.8.2",
-    "announcedAt": "2026-07-04T12:32:52.449Z"
+    "version": "v0.8.3",
+    "announcedAt": "2026-12-16T13:13:01.821Z"
   },
   "vibe-keystone": {
     "version": "v0.3.0",
@@ -72,9 +72,8 @@
     "announcedAt": "2026-12-15T19:12:10.487Z"
   },
   "mod-launcher-store": {
-    "version": "0.31.0.0",
-    "announcedAt": null,
-    "sameAs": "mod-launcher-gh"
+    "version": "0.32.0.0",
+    "announcedAt": "2026-12-16T13:13:02.124Z"
   },
   "vibe-iterate": {
     "version": "v1.4.0",
